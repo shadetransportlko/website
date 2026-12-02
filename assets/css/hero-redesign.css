@@ -1,0 +1,613 @@
+/* ============================================================
+   HERO SECTION REDESIGN — Light Warm Cream (#F5F2EB) Theme
+   ============================================================ */
+
+.hero-shell-v2 {
+  background-color: #F5F2EB;
+  color: #1C2526;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Minimal Top Navigation */
+.hero-top-header {
+  width: 100%;
+  background: rgba(245, 242, 235, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(28, 37, 38, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+.hero-top-header-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.hero-top-link {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1C2526;
+  letter-spacing: 0.01em;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.hero-top-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #B85231;
+  transition: width 0.25s ease;
+}
+
+.hero-top-link:hover {
+  color: #B85231;
+}
+
+.hero-top-link:hover::after {
+  width: 100%;
+}
+
+/* Hero Container & Two-Column Grid */
+.hero-v2 {
+  background: #F5F2EB;
+  padding-top: 42px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-v2-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 5% 36px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 54px;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* Left Column — Staggered Fade & Slide In From Left */
+.hero-v2-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@keyframes heroFadeSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-anim-item {
+  opacity: 0;
+  animation: heroFadeSlideLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-anim-delay-1 { animation-delay: 0.06s; }
+.hero-anim-delay-2 { animation-delay: 0.16s; }
+.hero-anim-delay-3 { animation-delay: 0.26s; }
+.hero-anim-delay-4 { animation-delay: 0.36s; }
+
+.hero-v2-lucknow {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.85rem, 4.6vw, 4rem);
+  line-height: 1.05;
+  color: #B85231;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.hero-v2-company {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.5vw, 2.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #1C2526;
+  margin: 0 0 18px;
+}
+
+.hero-v2-desc {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #3D4A4C;
+  max-width: 470px;
+  margin: 0 0 28px;
+}
+
+.hero-v2-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.hero-v2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 22px;
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-v2-btn--dark {
+  background: #1C2526;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(28, 37, 38, 0.16);
+}
+
+.hero-v2-btn--dark:hover {
+  background: #2C383A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(28, 37, 38, 0.22);
+}
+
+.hero-v2-btn--whatsapp {
+  background: #25D366;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
+}
+
+.hero-v2-btn--whatsapp:hover {
+  background: #1EBE5B;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.34);
+}
+
+/* Right Column — Dark Quick Dispatch Connect Card (#1C2526) */
+@keyframes heroCardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-dispatch-card {
+  background: #1C2526;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 52px rgba(28, 37, 38, 0.22), 0 2px 6px rgba(28, 37, 38, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: heroCardFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.dispatch-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #D28B6E;
+  margin-bottom: 10px;
+}
+
+.dispatch-eyebrow-rule {
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: #B85231;
+}
+
+.dispatch-title {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin: 0 0 20px;
+}
+
+.dispatch-toggle-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #273234;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.dispatch-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #CBD4D5;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dispatch-toggle-pill:hover {
+  color: #FFFFFF;
+}
+
+.dispatch-toggle-pill.is-active-call {
+  background: #B85231;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(184, 82, 49, 0.42);
+}
+
+.dispatch-toggle-pill.is-active-wa {
+  background: #25D366;
+  color: #0D2114;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.36);
+}
+
+.dispatch-inner-panel {
+  background: #141B1C;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+.dispatch-phone-display {
+  display: block;
+  font-family: var(--sans);
+  font-size: 1.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.dispatch-live-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #46DE80;
+  margin-bottom: 18px;
+}
+
+.dispatch-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25D366;
+  flex-shrink: 0;
+  animation: pulseBeacon 2s infinite;
+}
+
+.dispatch-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dispatch-action-btn--call {
+  background: #B85231;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(184, 82, 49, 0.36);
+}
+
+.dispatch-action-btn--call:hover {
+  background: #A24426;
+  transform: translateY(-2px);
+}
+
+.dispatch-action-btn--wa {
+  background: #25D366;
+  color: #0D2114 !important;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.34);
+}
+
+.dispatch-action-btn--wa:hover {
+  background: #1EBE5B;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   HIGHWAY ROAD STAGE & ANIMATED CONTAINER TRUCK
+   ============================================================ */
+.hero-highway-stage {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  margin-top: 8px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-road-band {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  height: 112px;
+  bottom: 34px;
+  background: linear-gradient(180deg, #273234 0%, #1C2526 48%, #141B1C 100%);
+  border-top: 3px solid #E9ECEA;
+  border-bottom: 3px solid #D6DBD9;
+  box-shadow: 0 18px 34px rgba(28, 37, 38, 0.24);
+  transform: rotate(3.4deg);
+  display: flex;
+  align-items: center;
+}
+
+/* Subtle top/bottom asphalt shoulder trim */
+.hero-road-band::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.hero-road-dashes {
+  width: 200%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.92) 0px,
+    rgba(255, 255, 255, 0.92) 48px,
+    transparent 48px,
+    transparent 96px
+  );
+  animation: roadDashMove 0.95s linear infinite;
+}
+
+@keyframes roadDashMove {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-96px); }
+}
+
+/* Wrapper ID #hero-custom-truck-wrap sits directly on the road plane */
+.hero-truck-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 440px;
+  max-width: 82vw;
+  z-index: 8;
+  transform: translateX(-52%) rotate(-3.4deg);
+  animation: heroTruckEnter 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroTruckEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-145%) translateY(-16px) rotate(-3.4deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-52%) translateY(0) rotate(-3.4deg);
+  }
+}
+
+/* Continuous gentle engine / cruise motion without leaving the screen */
+.hero-truck-cruise {
+  width: 100%;
+  animation: heroTruckCruiseMotion 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 18px 18px rgba(15, 22, 23, 0.38));
+}
+
+@keyframes heroTruckCruiseMotion {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  30% {
+    transform: translateX(6px) translateY(-1.6px);
+  }
+  65% {
+    transform: translateX(-2px) translateY(0.8px);
+  }
+}
+
+.hero-truck-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.truck-wheel-spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelRotate 0.65s linear infinite;
+}
+
+@keyframes wheelRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE LAYOUT (<= 768px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-v2-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0 20px 24px;
+  }
+  .hero-v2-left {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-v2-desc {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-v2-actions {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-top-header-inner {
+    justify-content: center;
+    padding: 14px 16px;
+  }
+  .hero-top-nav {
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-top-link {
+    font-size: 0.92rem;
+  }
+
+  .hero-v2 {
+    padding-top: 22px !important;
+    padding-bottom: 0 !important;
+  }
+  .hero-v2-lucknow {
+    font-size: 2.35rem;
+    margin-bottom: 4px;
+  }
+  .hero-v2-company {
+    font-size: 1.9rem;
+    margin-bottom: 14px;
+  }
+  .hero-v2-desc {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .hero-v2-actions {
+    max-width: 300px;
+  }
+  .hero-v2-btn {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+
+  .hero-dispatch-card {
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .dispatch-eyebrow {
+    justify-content: center;
+  }
+  .dispatch-title {
+    font-size: 1.32rem;
+  }
+  .dispatch-inner-panel {
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .dispatch-phone-display {
+    font-size: 1.5rem;
+  }
+  .dispatch-live-row {
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+  .dispatch-action-btn {
+    width: 100%;
+  }
+
+  /* Mobile Road angles slightly upward left-to-right with truck on right */
+  .hero-highway-stage {
+    height: 185px;
+    margin-top: 6px;
+  }
+  .hero-road-band {
+    height: 76px;
+    bottom: 18px;
+    transform: rotate(-4.5deg);
+  }
+  .hero-truck-wrap {
+    width: 240px;
+    left: auto;
+    right: 6%;
+    bottom: 14px;
+    transform: translateX(0) rotate(4.5deg);
+    animation: heroTruckEnterMobile 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes heroTruckEnterMobile {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%) translateY(12px) rotate(4.5deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(4.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-item,
+  .hero-dispatch-card,
+  .hero-truck-wrap,
+  .hero-truck-cruise,
+  .hero-road-dashes,
+  .truck-wheel-spokes {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
