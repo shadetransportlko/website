@@ -1,0 +1,1141 @@
+/* ==========================================================================
+   SHADE TRANSPORT PRIVATE LIMITED — MASTER UI/UX & ANIMATION UPGRADE
+   Applies Modules 1–4 across palette, typography, icons, layout & motion
+   ========================================================================== */
+
+:root {
+  --paper: #F5F2EB;
+  --paper-light: #F5F2EB;
+  --sand: #EAE5D9;
+  --paper-card: #FFFFFF;
+  --night: #1E293B;
+  --night-deep: #141C2B;
+  --night-card: #263348;
+  --clay: #C2410C;
+  --clay-deep: #9A3412;
+  --clay-light: #D95D39;
+  --ochre: #D95D39;
+  --ink: #1E293B;
+  --ink-light: #334155;
+  --ink-muted: #64748B;
+  --line: rgba(30, 41, 59, 0.12);
+  --line-dark: rgba(226, 232, 240, 0.14);
+  --whatsapp: #15803D;
+  --whatsapp-hover: #166534;
+
+  --serif: 'Playfair Display', 'Lora', Georgia, serif;
+  --sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --geo: 'Space Grotesk', 'Montserrat', sans-serif;
+  --mono: 'Space Grotesk', 'Montserrat', monospace;
+
+  --shadow-ambient: 0 4px 20px rgba(30, 41, 59, 0.05);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink-light);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  body, p, li, blockquote {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+/* ==========================================================================
+   1. TYPOGRAPHY, HEADING LINE-HEIGHT, EYEBROWS & GEOMETRIC METRICS
+   ========================================================================== */
+h1, h2, h3, .section-heading h2, .fleet-heading-wrapper h2, .contact-info-panel h2 {
+  font-family: var(--serif);
+  line-height: 1.15 !important;
+  font-style: normal;
+}
+
+h1 em, h2 em, h3 em {
+  font-style: italic;
+  color: var(--clay);
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.eyebrow-light {
+  color: #D95D39 !important;
+}
+
+.eyebrow-light .eyebrow-line {
+  background: #D95D39 !important;
+}
+
+/* Geometric Sans-Serif for ALL metrics, stats, years & phone numbers */
+.stat-number,
+.clients-stat strong,
+.rating-score,
+.journey-year,
+.dispatch-phone-display,
+.call-toggle-number,
+.nav-cta,
+.dock-call-btn,
+.director-contact-btn,
+.topline-phone,
+.geo-num {
+  font-family: var(--geo) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlight all key metrics consistently in bold Terracotta Orange */
+.stat-number,
+.journey-year {
+  color: #D95D39 !important;
+  font-weight: 700 !important;
+}
+
+.clients-stat strong,
+.rating-score {
+  color: #C2410C !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   2. STICKY TOP BRAND HEADER (Module 4)
+   ========================================================================== */
+.hero-top-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: rgba(245, 242, 235, 0.96) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.1) !important;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-top-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(30, 41, 59, 0.09);
+  background: rgba(245, 242, 235, 0.99) !important;
+}
+
+.hero-top-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 5% !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 18px;
+}
+
+.header-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.header-brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #1E293B;
+  color: #D95D39;
+  font-family: var(--geo);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
+}
+
+.header-brand-title {
+  font-family: var(--geo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E293B;
+  line-height: 1.1;
+}
+
+.header-brand-title span {
+  color: #C2410C;
+}
+
+.hero-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.hero-top-link {
+  color: #1E293B;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-top-link:hover {
+  color: #C2410C;
+}
+
+.header-hotline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #C2410C;
+  color: #FFFFFF !important;
+  font-family: var(--geo);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.25);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.header-hotline-btn:hover {
+  background: #D95D39;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .hero-top-header-inner {
+    flex-wrap: wrap;
+    padding: 10px 16px !important;
+    gap: 8px;
+  }
+  .header-brand-lockup .brand-logo-mark {
+    width: 32px;
+    height: 29px;
+  }
+  .header-brand-lockup .brand-name {
+    font-size: 1.25rem !important;
+  }
+  .header-brand-lockup .brand-tagline {
+    font-size: 0.56rem !important;
+  }
+  .header-hotline-btn {
+    padding: 0 12px;
+    font-size: 0.76rem;
+    min-height: 40px;
+  }
+  .hero-top-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 22px;
+    border-top: 1px solid rgba(30, 41, 59, 0.08);
+    padding-top: 4px;
+  }
+  .hero-top-link {
+    min-height: 36px;
+    font-size: 0.88rem;
+  }
+}
+
+/* ==========================================================================
+   3. HERO COLOR HARMONY (#F5F2EB, #1E293B, #C2410C, #15803D)
+   ========================================================================== */
+.hero-v2 {
+  background: #F5F2EB !important;
+}
+
+.hero-v2-lucknow {
+  color: #C2410C !important;
+}
+
+.hero-v2-company {
+  color: #1E293B !important;
+}
+
+.hero-v2-desc {
+  color: #334155 !important;
+}
+
+.hero-v2-btn,
+.dispatch-action-btn,
+.dispatch-toggle-pill,
+.services-nav-btn,
+.fleet-nav-btn,
+.button,
+.faq-question,
+.dock-call-btn,
+.dock-whatsapp-btn,
+.director-contact-btn,
+.service-link {
+  min-height: 44px;
+}
+
+.hero-v2-btn--dark {
+  background: #1E293B !important;
+}
+.hero-v2-btn--dark:hover {
+  background: #273549 !important;
+}
+
+/* Deep Rich Emerald Green for ALL WhatsApp Buttons & Floating Dock */
+.hero-v2-btn--whatsapp,
+.dispatch-action-btn--wa,
+.button-whatsapp,
+.dock-whatsapp-btn {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.25) !important;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.hero-v2-btn--whatsapp:hover,
+.dispatch-action-btn--wa:hover,
+.button-whatsapp:hover,
+.dock-whatsapp-btn:hover {
+  background: #166534 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(21, 128, 61, 0.35) !important;
+}
+
+.hero-dispatch-card {
+  background: #1E293B !important;
+  color: #E2E8F0 !important;
+}
+
+.dispatch-eyebrow {
+  color: #D95D39 !important;
+}
+.dispatch-eyebrow-rule {
+  background: #D95D39 !important;
+}
+.dispatch-toggle-bar {
+  background: #141C2B !important;
+}
+.dispatch-toggle-pill {
+  color: #CBD5E1 !important;
+}
+.dispatch-toggle-pill.is-active-call {
+  background: #C2410C !important;
+  color: #FFFFFF !important;
+}
+.dispatch-toggle-pill.is-active-wa {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+}
+.dispatch-inner-panel {
+  background: #141C2B !important;
+}
+.dispatch-action-btn--call {
+  background: #C2410C !important;
+}
+.dispatch-action-btn--call:hover {
+  background: #D95D39 !important;
+}
+
+.hero-road-band {
+  background: linear-gradient(180deg, #273549 0%, #1E293B 50%, #141C2B 100%) !important;
+}
+
+/* ==========================================================================
+   4. TEXT CONTRAST, WARM SAND (#EAE5D9) & CARD SHADOWS (Module 2 & 4)
+   ========================================================================== */
+.stats-strip,
+.journey-section,
+.site-footer,
+.india-map-wrapper {
+  background: #1E293B !important;
+}
+
+.stats-strip .stat-label,
+.journey-section p,
+.journey-content p,
+.footer-brand p,
+.footer-links a,
+.footer-bottom {
+  color: #CBD5E1 !important;
+}
+
+.journey-section h2,
+.journey-content strong,
+.footer-heading {
+  color: #F8FAFC !important;
+}
+
+/* Warm Sand (#EAE5D9) for secondary containers & section transitions */
+.clients-section {
+  background: #EAE5D9 !important;
+  border-top: 1px solid rgba(30, 41, 59, 0.08);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
+}
+
+.fleet-section {
+  background: #F5F2EB !important;
+}
+
+.fleet-overview-strip,
+.director-responsibilities-box,
+.gallery-cta-strip,
+.assistance-badge-strip {
+  background: #EAE5D9 !important;
+  border: 1px solid #D6D1C4 !important;
+}
+
+/* White Cards — Deep Slate (#334155) body text & soft ambient shadow */
+.service-card,
+.fleet-standard-card,
+.director-card,
+.assistance-card,
+.review-card,
+.faq-item,
+.contact-card-item,
+.contact-support-card,
+.rating-badge {
+  background: #FFFFFF !important;
+  border: 1px solid #E2DDD2 !important;
+  box-shadow: var(--shadow-ambient) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.service-card:hover,
+.fleet-standard-card:hover,
+.assistance-card:hover,
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(30, 41, 59, 0.08) !important;
+  border-color: rgba(194, 65, 12, 0.35) !important;
+}
+
+.service-title,
+.fleet-standard-title,
+.assistance-card h3,
+.director-info h3,
+.author-name,
+.faq-question,
+.contact-card-item strong,
+.contact-support-card h3 {
+  color: #1E293B !important;
+}
+
+.service-desc,
+.fleet-standard-desc,
+.assistance-card p,
+.director-bio,
+.director-responsibilities-list li,
+.faq-answer,
+.contact-card-item a,
+.contact-card-item p,
+.heading-aside {
+  color: #334155 !important;
+}
+
+/* Service Tags — Compact Pills (11px uppercase, 1px solid #D6D1C4) */
+.service-tag,
+.assistance-pill,
+.gallery-cta-badge {
+  font-family: var(--sans) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  background: #EAE5D9 !important;
+  color: #334155 !important;
+  border: 1px solid #D6D1C4 !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.service-icon-box,
+.assistance-icon-wrap,
+.contact-icon {
+  background: #EAE5D9 !important;
+  color: #C2410C !important;
+  border: 1px solid #D6D1C4;
+}
+
+.fleet-standard-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #EAE5D9;
+  color: #C2410C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   5. MERGED FLEET SHOWCASE, KEN BURNS 12s & UNIFIED CAROUSEL CONTROLS (Module 3 & 4)
+   ========================================================================== */
+.fleet-slider {
+  margin-top: 28px !important;
+  margin-bottom: 34px;
+}
+
+.fleet-slider-track {
+  border-radius: 16px !important;
+  height: 440px !important;
+  background: #1E293B !important;
+  box-shadow: 0 18px 44px rgba(30, 41, 59, 0.14) !important;
+}
+
+/* Slow, continuous Ken Burns zoom/pan drift (scale 1.0 -> 1.06 over 12s) */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.8%, -0.8%, 0);
+  }
+}
+
+.fleet-slider-img {
+  animation: kenBurnsSlow 12s infinite alternate ease-in-out !important;
+  transform-origin: center center;
+}
+
+.fleet-slider-overlay {
+  background: linear-gradient(to top, rgba(30, 41, 59, 0.92) 0%, rgba(30, 41, 59, 0.35) 55%, transparent 100%) !important;
+}
+
+.fleet-slider-tag {
+  background: #C2410C !important;
+  font-family: var(--geo) !important;
+}
+
+.fleet-slider-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(245, 242, 235, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #D95D39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fleet-slider-info strong {
+  font-family: var(--serif);
+}
+
+.fleet-slider-info span {
+  color: #E2E8F0 !important;
+  font-family: var(--sans) !important;
+}
+
+/* Unified Controls Below Every Carousel */
+.carousel-unified-controls,
+.services-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.carousel-unified-btn,
+.services-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(30, 41, 59, 0.15);
+  font-family: var(--geo) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.carousel-unified-btn:hover,
+.services-nav-btn:hover {
+  background: #C2410C !important;
+  transform: translateY(-1px);
+}
+
+.carousel-unified-dots,
+.services-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-unified-dot,
+.services-slider-dot {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(30, 41, 59, 0.22);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.carousel-unified-dot.active,
+.services-slider-dot.active {
+  width: 28px;
+  background: #C2410C !important;
+}
+
+.fleet-thumb-icon-badge {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.88);
+  color: #D95D39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .fleet-slider-track {
+    height: 250px !important;
+  }
+}
+
+/* ==========================================================================
+   6. 24/7 ASSISTANCE (2-Col Desktop/Tablet -> Horizontal Row Mobile)
+   ========================================================================== */
+.assistance-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 22px !important;
+}
+
+@media (max-width: 640px) {
+  .assistance-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .assistance-card {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+  .assistance-icon-wrap {
+    width: 44px !important;
+    height: 44px !important;
+    margin-bottom: 0 !important;
+    flex-shrink: 0;
+  }
+  .assistance-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .assistance-card h3 {
+    font-size: 1.05rem !important;
+    margin-bottom: 2px !important;
+  }
+  .assistance-card p {
+    font-size: 0.88rem !important;
+    margin-bottom: 6px !important;
+  }
+}
+
+/* ==========================================================================
+   7. UPRIGHT SANS-SERIF TESTIMONIALS & STACKED REVIEWER HEADER
+   ========================================================================== */
+.review-stars,
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #D95D39 !important;
+  margin-bottom: 12px;
+}
+
+.review-quote {
+  font-family: var(--sans) !important;
+  font-size: 15px !important;
+  font-style: normal !important;
+  font-weight: 400;
+  color: #334155 !important;
+  line-height: 1.6 !important;
+}
+
+.review-quote strong {
+  color: #1E293B;
+  font-weight: 700;
+}
+
+.review-author {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.author-name {
+  font-family: var(--sans);
+  font-weight: 700 !important;
+  font-size: 0.94rem;
+  color: #1E293B !important;
+}
+
+.author-source {
+  font-family: var(--sans) !important;
+  font-size: 12px !important;
+  color: #64748B !important;
+}
+
+/* ==========================================================================
+   8. INTERSECTION OBSERVER SCROLL-REVEAL & FOOTER FAB CLEARANCE
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.site-footer {
+  padding-bottom: 96px !important;
+}
+
+.floating-dual-dock {
+  background: rgba(30, 41, 59, 0.96) !important;
+  border: 1px solid rgba(217, 93, 57, 0.35) !important;
+  animation: none !important;
+}
+
+.dock-call-btn {
+  background: #273549 !important;
+}
+.dock-call-btn:hover {
+  background: #C2410C !important;
+  border-color: #C2410C !important;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-bottom: 110px !important;
+  }
+  .floating-dual-dock {
+    padding: 5px !important;
+    border-radius: 999px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .fleet-slider-img {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   9. PDF FLEET CATEGORIES & QUICK-REFERENCE MATRIX (Indian Commercial Fleet)
+   ========================================================================== */
+.pdf-fleet-guide {
+  margin-top: 44px;
+  margin-bottom: 36px;
+}
+
+.pdf-fleet-guide-head {
+  margin-bottom: 22px;
+}
+
+.pdf-fleet-guide-head h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  color: #1E293B;
+  margin-top: 6px;
+}
+
+.pdf-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pdf-cat-card {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  background: #FFFFFF;
+  border: 1px solid #E2DDD2;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(30, 41, 59, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pdf-cat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(30, 41, 59, 0.09);
+  border-color: rgba(194, 65, 12, 0.35);
+}
+
+.pdf-cat-media {
+  position: relative;
+  min-height: 240px;
+  background: #1E293B;
+  overflow: hidden;
+}
+
+.pdf-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.pdf-cat-card:hover .pdf-cat-img {
+  transform: scale(1.04);
+}
+
+.pdf-cat-media-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(20, 28, 43, 0.94) 0%, rgba(20, 28, 43, 0.45) 65%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pdf-cat-media-tag {
+  font-family: var(--geo);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #D95D39;
+  text-transform: uppercase;
+}
+
+.pdf-cat-media-overlay strong {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: #FFFFFF;
+}
+
+.pdf-cat-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pdf-cat-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0;
+}
+
+.pdf-cat-models {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #C2410C;
+  margin: 0;
+}
+
+.pdf-cat-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pdf-spec-box {
+  background: #EAE5D9;
+  border: 1px solid #D6D1C4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pdf-spec-box span {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #64748B;
+  text-transform: uppercase;
+}
+
+.pdf-spec-box strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.pdf-cat-specialty {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.pdf-cat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.pdf-cat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pdf-spec-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: #EAE5D9;
+  color: #1E293B;
+  border: 1px solid #D6D1C4;
+  font-family: var(--geo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdf-spec-btn:hover {
+  background: #1E293B;
+  color: #FFFFFF;
+}
+
+.pdf-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: #C2410C;
+  color: #FFFFFF !important;
+  font-family: var(--geo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.pdf-book-btn:hover {
+  background: #D95D39;
+}
+
+/* Quick-Reference Matrix (All Classes) */
+.fleet-matrix-wrap {
+  background: #FFFFFF;
+  border: 1px solid #E2DDD2;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(30, 41, 59, 0.05);
+}
+
+.fleet-matrix-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E2DDD2;
+  flex-wrap: wrap;
+}
+
+.fleet-matrix-head h3 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  color: #1E293B;
+  margin-top: 6px;
+}
+
+.fleet-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.fleet-matrix-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #F5F2EB;
+  border: 1px solid #E2DDD2;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.fleet-matrix-row:hover {
+  border-color: rgba(194, 65, 12, 0.45);
+  transform: translateY(-1px);
+}
+
+.fleet-matrix-thumb {
+  width: 78px;
+  height: 58px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1E293B;
+}
+
+.fleet-matrix-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fleet-matrix-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fleet-matrix-cat {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.25;
+}
+
+.fleet-matrix-meta {
+  display: block;
+  font-family: var(--geo);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748B;
+  margin: 2px 0;
+}
+
+.fleet-matrix-best {
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.fleet-matrix-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fleet-matrix-cap {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #C2410C;
+  white-space: nowrap;
+}
+
+.fleet-matrix-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #1E293B;
+  color: #FFFFFF !important;
+  font-family: var(--geo);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fleet-matrix-cta:hover {
+  background: #C2410C;
+}
+
+@media (max-width: 960px) {
+  .pdf-cat-card {
+    grid-template-columns: 1fr;
+  }
+  .pdf-cat-media {
+    min-height: 210px;
+    height: 220px;
+  }
+  .fleet-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pdf-cat-body {
+    padding: 16px;
+  }
+  .pdf-cat-specs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .fleet-matrix-wrap {
+    padding: 16px;
+  }
+  .fleet-matrix-row {
+    flex-wrap: wrap;
+  }
+  .fleet-matrix-right {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px solid #E2DDD2;
+  }
+}
