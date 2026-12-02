@@ -697,239 +697,62 @@ function ShadeTransportApp() {
             const next = () => setSlide(s => (s + 1) % totalSlides);
             const current = FLEET_SLIDES[slide];
 
-            const PDF_FLEET_CATEGORIES = [
-              {
-                num: '1. Heavy Multi-Axle Haulers',
-                models: 'Tata Signa 4223.S / 4825 • Ashok Leyland 4220 / 4940 • BharatBenz',
-                photo: 'assets/images/tata-signa.jpg',
-                photoTag: 'MULTI-AXLE HEAVY • 12 TO 16 WHEELER',
-                photoTitle: 'Multi-Axle Rigid Trucks',
-                axle: '4 to 5 Axles',
-                payload: '25 – 35 Tonnes',
-                dims: '24 – 32 Feet',
-                specialty: 'Engineered for high-density industrial freight, steel coils, cement, heavy machinery, and long-haul interstate highway corridors with superior axle load stability.',
-                tags: ['44–49T GVW', 'NATIONAL PERMIT', 'HEAVY INDUSTRIAL'],
-                modalId: 4,
-              },
-              {
-                num: '2. Closed Body Containers (SXL / MXL)',
-                models: 'Tata LPT 1918 / 2821 • Ashok Leyland Ecomet / AVTR 2820 • Eicher Pro',
-                photo: 'assets/images/indian-closed-container.jpg',
-                photoTag: 'ISO CLOSED BODY • SXL & MXL',
-                photoTitle: '32ft Container Trucks',
-                axle: '2 Axle (SXL) / 3 Axle (MXL)',
-                payload: '7–9T (SXL) | 15–18T (MXL)',
-                dims: '32ft × 8ft × 8ft',
-                specialty: 'Weather-proof, tamper-sealed steel containers ideal for e-commerce, FMCG, electronics, pharmaceuticals, white goods, and high-volume palletized cargo.',
-                tags: ['WEATHER SEALED', 'HIGH VOLUME', 'E-COMMERCE & FMCG'],
-                modalId: 6,
-              },
-              {
-                num: '3. 40ft Trailers & Low-Bed Carriers',
-                models: 'Tata Prima 5530.S • Ashok Leyland 5525 • Mahindra Blazo X 55',
-                photo: 'assets/images/tata-prima-trailer.jpg',
-                photoTag: 'PORT & ODC CONNECTIVITY • 18–22 WHEELER',
-                photoTitle: '40ft Flatbed & Semi-Trailers',
-                axle: '5 to 6 Axles',
-                payload: '28 – 42+ Tonnes',
-                dims: '40 Feet (Flat/Low Bed)',
-                specialty: 'Direct port-to-plant container movement (20ft/40ft ISO containers), infrastructure girders, turbines, transformers, and Over-Dimensional Cargo (ODC).',
-                tags: ['55T GCW', 'SEAPORT TRANSIT', 'ODC & PROJECT CARGO'],
-                modalId: 7,
-              },
-              {
-                num: '4. Light & Intermediate Commercial (LCV / ICV)',
-                models: 'Tata Ace / Intra • Bolero Pickup • Tata 407 • Eicher Pro 2049 / 2095',
-                photo: 'assets/images/eicher-lcv.jpg',
-                photoTag: 'REGIONAL & LAST-MILE • 4 TO 6 WHEELER',
-                photoTitle: 'LCV (14ft–22ft) & Mini Pickups',
-                axle: '2 Axles (4 & 6 Tyre)',
-                payload: '1 Ton – 10 Tonnes',
-                dims: '7ft – 22ft (Open/Closed)',
-                specialty: 'Fast intra-city distribution, part-truckload (PTL) hub consolidation, retail replenishment, and household packers & movers shifting across UP & NCR.',
-                tags: ['FAST DISPATCH', 'PTL & MOVERS', 'CITY & REGIONAL'],
-                modalId: 2,
-              },
-            ];
-
-            const FLEET_MATRIX = [
-              { img: 'assets/images/tata-ace.jpg',                cat: 'Mini Pickup (Tata Ace / Intra)',     axles: '2 Axle (4 Tyre)',       size: '7–8.5 ft × 5 ft × 5 ft',     cap: '0.75 – 1.5 Ton', best: 'Local city delivery, e-commerce parcels, small retail loads' },
-              { img: 'assets/images/tata-ace.jpg',                cat: 'LCV 407 / Light Truck',              axles: '2 Axle (6 Tyre)',       size: '10–12 ft × 6 ft × 6 ft',     cap: '2.5 – 3.5 Ton',  best: 'Short-haul regional distribution, hardware, FMCG crates' },
-              { img: 'assets/images/eicher-lcv.jpg',              cat: '14ft / 17ft Eicher LCV',             axles: '2 Axle (6 Tyre)',       size: '14–17 ft × 6.5 ft × 7 ft',   cap: '4.0 – 5.5 Ton',  best: 'Intercity part load (PTL), textiles, packaging, 2BHK shifting' },
-              { img: 'assets/images/shade-road.jpg',              cat: '19ft / 20ft ICV Truck',              axles: '2 Axle (6 Tyre)',       size: '19–20 ft × 7 ft × 7.5 ft',   cap: '7.0 – 9.0 Ton',  best: 'Regional full truckload (FTL), pharma, palletized goods' },
-              { img: 'assets/images/tata-signa.jpg',              cat: '22ft / 24ft Heavy ICV',              axles: '2–3 Axle (6–10 Tyre)',  size: '22–24 ft × 7.5 ft × 8 ft',   cap: '10 – 16 Ton',    best: 'Dense industrial goods, auto components, manufacturing stock' },
-              { img: 'assets/images/indian-closed-container.jpg', cat: '32ft Single-Axle Container (SXL)',   axles: '2 Axle (6 Tyre)',       size: '32 ft × 8 ft × 8.5 ft',      cap: '7.0 – 9.0 Ton',  best: 'High-volume lightweight cargo (electronics, appliances, foam)' },
-              { img: 'assets/images/indian-closed-container.jpg', cat: '32ft Multi-Axle Container (MXL)',    axles: '3 Axle (10 Tyre)',      size: '32 ft × 8 ft × 8.5 ft',      cap: '15 – 18 Ton',    best: 'Heavy + high-volume Pan-India FTL, automotive & FMCG hubs' },
-              { img: 'assets/images/tata-signa.jpg',              cat: '12 / 14 / 16-Wheeler Multi-Axle',    axles: '4–5 Axle (12–16 Tyre)', size: '24–30 ft × 8 ft (Open)',     cap: '21 – 35 Ton',    best: 'Steel, cement, tiles, heavy raw materials, bulk commodities' },
-              { img: 'assets/images/tata-prima-trailer.jpg',      cat: '40ft High-Bed / Low-Bed Trailer',    axles: '5–6 Axle (18–22 Tyre)', size: '40 ft × 8.2 ft (Flat/Low)',  cap: '28 – 42+ Ton',   best: 'Import/Export ISO containers, seaports, heavy machinery, ODC' },
-              { img: 'assets/images/indian-reefer-truck.jpg',     cat: 'Refrigerated Reefer Truck',          axles: '2–3 Axle (6–10 Tyre)',  size: '14–32 ft (Insulated)',       cap: '3.0 – 15 Ton',   best: 'Cold-chain pharma, dairy, frozen foods (-25°C to +25°C)' },
-            ];
-
             return (
-              <React.Fragment>
-                <div
-                  className="fleet-slider"
-                  onMouseEnter={() => setFleetPaused(true)}
-                  onMouseLeave={() => setFleetPaused(false)}
-                >
-                  <div className="fleet-slider-track">
-                    <img key={slide} src={current.src} alt={current.title} className="fleet-slider-img" />
-                    <div className="fleet-slider-overlay">
-                      <span className="fleet-slider-tag">{current.tag}</span>
-                      <div className="fleet-slider-info">
-                        <span className="fleet-slider-icon">
-                          <SvgIcon name={current.icon} size={24} color="#D95D39" />
-                        </span>
-                        <div>
-                          <strong>{current.title}</strong>
-                          <span>{current.sub}</span>
-                        </div>
+              <div
+                className="fleet-slider"
+                onMouseEnter={() => setFleetPaused(true)}
+                onMouseLeave={() => setFleetPaused(false)}
+              >
+                <div className="fleet-slider-track">
+                  <img key={slide} src={current.src} alt={current.title} className="fleet-slider-img" />
+                  <div className="fleet-slider-overlay">
+                    <span className="fleet-slider-tag">{current.tag}</span>
+                    <div className="fleet-slider-info">
+                      <span className="fleet-slider-icon">
+                        <SvgIcon name={current.icon} size={24} color="#D95D39" />
+                      </span>
+                      <div>
+                        <strong>{current.title}</strong>
+                        <span>{current.sub}</span>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  {/* Unified Prev/Next + Pagination Dots Below Photo */}
-                  <div className="carousel-unified-controls">
-                    <button type="button" className="carousel-unified-btn" onClick={prev} aria-label="Previous vehicle slide">
-                      <SvgIcon name="arrowLeft" size={15} color="#FFFFFF" />
-                      Prev
-                    </button>
-                    <div className="carousel-unified-dots" role="tablist" aria-label="Fleet showcase slides">
-                      {FLEET_SLIDES.map((s, i) => (
-                        <button
-                          type="button"
-                          key={i}
-                          className={`carousel-unified-dot${i === slide ? ' active' : ''}`}
-                          onClick={() => setSlide(i)}
-                          aria-label={`View ${s.title}`}
-                        />
-                      ))}
-                    </div>
-                    <button type="button" className="carousel-unified-btn" onClick={next} aria-label="Next vehicle slide">
-                      Next
-                      <SvgIcon name="arrowRight" size={15} color="#FFFFFF" />
-                    </button>
-                  </div>
-
-                  <div className="fleet-slider-thumbs">
+                {/* Unified Prev/Next + Pagination Dots Below Photo */}
+                <div className="carousel-unified-controls">
+                  <button type="button" className="carousel-unified-btn" onClick={prev} aria-label="Previous vehicle slide">
+                    <SvgIcon name="arrowLeft" size={15} color="#FFFFFF" />
+                    Prev
+                  </button>
+                  <div className="carousel-unified-dots" role="tablist" aria-label="Fleet showcase slides">
                     {FLEET_SLIDES.map((s, i) => (
-                      <button key={i} type="button" className={`fleet-thumb-btn${i === slide ? ' active' : ''}`} onClick={() => setSlide(i)} aria-label={s.title}>
-                        <img src={s.src} alt={s.title} />
-                        <span className="fleet-thumb-icon-badge">
-                          <SvgIcon name={s.icon} size={13} color="#D95D39" />
-                        </span>
-                      </button>
+                      <button
+                        type="button"
+                        key={i}
+                        className={`carousel-unified-dot${i === slide ? ' active' : ''}`}
+                        onClick={() => setSlide(i)}
+                        aria-label={`View ${s.title}`}
+                      />
                     ))}
                   </div>
+                  <button type="button" className="carousel-unified-btn" onClick={next} aria-label="Next vehicle slide">
+                    Next
+                    <SvgIcon name="arrowRight" size={15} color="#FFFFFF" />
+                  </button>
                 </div>
 
-                {/* Indian Commercial Fleet & Load Capacity Guide (4 Main Categories from PDF) */}
-                <div className="pdf-fleet-guide">
-                  <div className="pdf-fleet-guide-head">
-                    <span className="eyebrow"><span className="eyebrow-line"></span> INDIAN COMMERCIAL FLEET &amp; LOAD CAPACITY GUIDE</span>
-                    <h3>All Vehicle Categories &amp; <em>Axle Specifications</em></h3>
-                  </div>
-
-                  <div className="pdf-cat-list">
-                    {PDF_FLEET_CATEGORIES.map((cat, idx) => {
-                      const matchedModal = FLEET_DATA.find(f => f.id === cat.modalId) || FLEET_DATA[0];
-                      return (
-                        <article className="pdf-cat-card" key={idx}>
-                          <div className="pdf-cat-media">
-                            <img src={cat.photo} alt={cat.photoTitle} className="pdf-cat-img" />
-                            <div className="pdf-cat-media-overlay">
-                              <span className="pdf-cat-media-tag">{cat.photoTag}</span>
-                              <strong>{cat.photoTitle}</strong>
-                            </div>
-                          </div>
-                          <div className="pdf-cat-body">
-                            <h4 className="pdf-cat-title">{cat.num}</h4>
-                            <p className="pdf-cat-models">{cat.models}</p>
-                            <div className="pdf-cat-specs">
-                              <div className="pdf-spec-box">
-                                <span>AXLE CONFIG</span>
-                                <strong className="geo-num">{cat.axle}</strong>
-                              </div>
-                              <div className="pdf-spec-box">
-                                <span>PAYLOAD CAP.</span>
-                                <strong className="geo-num">{cat.payload}</strong>
-                              </div>
-                              <div className="pdf-spec-box">
-                                <span>BODY / DECK</span>
-                                <strong className="geo-num">{cat.dims}</strong>
-                              </div>
-                            </div>
-                            <p className="pdf-cat-specialty">
-                              <strong>Specialty:</strong> {cat.specialty}
-                            </p>
-                            <div className="pdf-cat-footer">
-                              <div className="pdf-cat-tags">
-                                {cat.tags.map((t, tIdx) => (
-                                  <span className="service-tag" key={tIdx}>{t}</span>
-                                ))}
-                              </div>
-                              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                                <button
-                                  type="button"
-                                  className="pdf-spec-btn"
-                                  onClick={() => setSelectedVehicle(matchedModal)}
-                                >
-                                  View Specs
-                                </button>
-                                <a
-                                  href={`https://wa.me/919956750380?text=Hi%20Shade%20Transport%2C%20I%20want%20to%20book%20${encodeURIComponent(cat.num)}.`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="pdf-book-btn"
-                                >
-                                  Book Now
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+                <div className="fleet-slider-thumbs">
+                  {FLEET_SLIDES.map((s, i) => (
+                    <button key={i} type="button" className={`fleet-thumb-btn${i === slide ? ' active' : ''}`} onClick={() => setSlide(i)} aria-label={s.title}>
+                      <img src={s.src} alt={s.title} />
+                      <span className="fleet-thumb-icon-badge">
+                        <SvgIcon name={s.icon} size={13} color="#D95D39" />
+                      </span>
+                    </button>
+                  ))}
                 </div>
-
-                {/* Complete Indian Fleet Quick-Reference Matrix (All 10 Classes with Indian Photos) */}
-                <div className="fleet-matrix-wrap">
-                  <div className="fleet-matrix-head">
-                    <div>
-                      <span className="eyebrow"><span className="eyebrow-line"></span> COMPLETE QUICK-REFERENCE MATRIX</span>
-                      <h3>All Commercial Classes &amp; <em>Payload Capacities</em></h3>
-                    </div>
-                    <span className="service-tag">All 28 States · 8 UTs · 9 Seaports</span>
-                  </div>
-
-                  <div className="fleet-matrix-grid">
-                    {FLEET_MATRIX.map((row, rIdx) => (
-                      <div className="fleet-matrix-row" key={rIdx}>
-                        <div className="fleet-matrix-thumb">
-                          <img src={row.img} alt={row.cat} />
-                        </div>
-                        <div className="fleet-matrix-info">
-                          <strong className="fleet-matrix-cat">{row.cat}</strong>
-                          <span className="fleet-matrix-meta">{row.axles} · {row.size}</span>
-                          <p className="fleet-matrix-best">{row.best}</p>
-                        </div>
-                        <div className="fleet-matrix-right">
-                          <span className="fleet-matrix-cap geo-num">{row.cap}</span>
-                          <a
-                            href={`https://wa.me/919956750380?text=Hi%20Shade%20Transport%2C%20please%20share%20rates%20for%20${encodeURIComponent(row.cat)}%20(${encodeURIComponent(row.cap)}).`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="fleet-matrix-cta"
-                          >
-                            Book →
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </React.Fragment>
+              </div>
             );
           })()}
 
