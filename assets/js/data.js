@@ -75,8 +75,8 @@ window.FLEET_DATA = [
     category: "container",
     index: "06 / 12",
     title: "Closed Container Truck",
-    model: "BharatBenz / Tata 32ft SXL & MXL",
-    image: "assets/images/shade-container-truck.jpg",
+    model: "Tata LPT 1918 / 2821 · Ashok Leyland Ecomet · 32ft SXL & MXL",
+    image: "assets/images/indian-closed-container.jpg",
     badge: "COVERED & SECURE",
     desc: "High-cube weatherproof containers (20ft, 24ft, 32ft SXL & MXL) protecting valuable cargo against rain, highway dust, and tampering with electronic seals.",
     capacity: "7.0 - 15.0 MT",
@@ -89,27 +89,27 @@ window.FLEET_DATA = [
     category: "specialized",
     index: "07 / 12",
     title: "Flatbed & Heavy Trailer",
-    model: "Tata Prima / BharatBenz 40ft Articulated",
-    image: "assets/images/shade-container-truck.jpg",
+    model: "Tata Prima 5530.S / Ashok Leyland 5525 / Mahindra Blazo X 55",
+    image: "assets/images/tata-prima-trailer.jpg",
     badge: "OVERSIZED LOADS",
-    desc: "Low-bed and flatbed 40ft trailers engineered for over-dimensional cargo (ODC), heavy plant machinery, transformers, and metro rail components.",
-    capacity: "20.0 - 35.0 MT",
+    desc: "5 to 6-axle 18-22 wheeler low-bed and flatbed 40ft trailers engineered for port-to-plant ISO containers, over-dimensional cargo (ODC), transformers, and heavy machinery.",
+    capacity: "28.0 - 42+ MT",
     dimensions: "40ft Flatbed / Lowbed",
-    bestFor: "Heavy plant machinery, precast concrete, defense cargo",
-    routes: "National heavy-haul industrial corridors & port gateways"
+    bestFor: "20ft/40ft ISO port containers, heavy machinery, ODC & steel",
+    routes: "National heavy-haul industrial corridors & all 9 seaports"
   },
   {
     id: 8,
     category: "specialized",
     index: "08 / 12",
     title: "Refrigerated (Reefer) Vehicle",
-    model: "Eicher / Tata Insulated Cold Chain",
-    image: "assets/images/eicher-lcv.jpg",
+    model: "Ashok Leyland / Eicher Insulated Cold Chain",
+    image: "assets/images/indian-reefer-truck.jpg",
     badge: "TEMP-CONTROLLED",
-    desc: "Advanced active cooling reefer trucks maintaining precise -25°C to +15°C temperature control for pharmaceuticals, vaccines, dairy, and perishables.",
-    capacity: "3.0 - 12.0 MT",
-    dimensions: "14ft - 24ft Insulated Box",
-    bestFor: "Vaccines, pharmaceuticals, dairy, ice cream, fresh produce",
+    desc: "Active Thermo King cooling reefer trucks maintaining precise -25°C to +25°C temperature control for pharmaceuticals, vaccines, dairy, and frozen foods.",
+    capacity: "3.0 - 15.0 MT",
+    dimensions: "14ft - 32ft Insulated Box",
+    bestFor: "Vaccines, pharmaceuticals, dairy, ice cream, frozen produce",
     routes: "Special cold-chain express corridors across India"
   },
   {
@@ -146,7 +146,7 @@ window.FLEET_DATA = [
     index: "11 / 12",
     title: "Dedicated Car Carrier",
     model: "Multi-Deck Commercial Auto Carrier",
-    image: "assets/images/shade-container-truck.jpg",
+    image: "assets/images/tata-prima-trailer.jpg",
     badge: "VEHICLE MOVEMENT",
     desc: "Purpose-built multi-deck vehicle transport trucks with hydraulic ramps and protective safety lashings for scratch-free automobile transit across India.",
     capacity: "4 - 8 Passenger Cars",
@@ -211,22 +211,22 @@ window.FLEET_STANDARDS = [
   {
     title: "100% BS-VI Fleet",
     desc: "Modern low-emission Indian trucks from Tata Motors, Ashok Leyland, BharatBenz, and Eicher Motors.",
-    icon: "🌱"
+    icon: "leaf"
   },
   {
     title: "All-India National Permits (NP)",
     desc: "Unrestricted commercial transit authorization covering all 28 states and 8 union territories.",
-    icon: "🇮🇳"
+    icon: "globe"
   },
   {
     title: "AIS-140 GPS Telematics",
     desc: "Government-approved real-time satellite tracking, geo-fencing, and emergency SOS panic alarms.",
-    icon: "🛰️"
+    icon: "satellite"
   },
   {
     title: "FASTag Electronic Tolls",
     desc: "Non-stop electronic toll clearance on national expressways to ensure minimal highway idle time.",
-    icon: "⚡"
+    icon: "zap"
   }
 ];
 
