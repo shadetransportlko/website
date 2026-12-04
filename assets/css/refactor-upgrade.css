@@ -1139,3 +1139,252 @@ h1 em, h2 em, h3 em {
     border-top: 1px solid #E2DDD2;
   }
 }
+
+
+/* ==========================================================================
+   10. DESKTOP REFINEMENT PASS (Cream #F7F3EC · Navy #141E30 · Orange #D95D24)
+   ========================================================================== */
+
+:root {
+  --paper: #F7F3EC;
+  --paper-light: #F7F3EC;
+  --night: #141E30;
+  --night-deep: #0F1726;
+  --clay: #D95D24;
+  --clay-light: #E8743B;
+  --ochre: #D95D24;
+  --ink: #141E30;
+}
+
+body,
+.hero-v2,
+.fleet-section {
+  background-color: #F7F3EC !important;
+}
+
+.hero-top-header {
+  background: rgba(247, 243, 236, 0.96) !important;
+}
+
+.hero-v2-lucknow,
+.header-brand-title span,
+.clients-stat strong,
+.rating-score {
+  color: #D95D24 !important;
+}
+
+.header-hotline-btn,
+.dispatch-toggle-pill.is-active-call {
+  background: #D95D24 !important;
+}
+
+.header-hotline-btn:hover {
+  background: #C24C16 !important;
+}
+
+.hero-v2-company,
+.hero-v2-btn--dark,
+.hero-dispatch-card,
+.stats-strip,
+.journey-section,
+.site-footer,
+.india-map-wrapper {
+  background-color: #141E30 !important;
+}
+
+.hero-v2-company {
+  background-color: transparent !important;
+  color: #141E30 !important;
+}
+
+.hero-v2-btn--dark:hover {
+  background-color: #1E2C45 !important;
+}
+
+/* 1. Declutter Desktop CTAs — Clickable Phone Link + Hide Floating Pill >= 1024px */
+.dispatch-phone-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF !important;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+  transition: color 0.22s ease, border-color 0.22s ease, text-shadow 0.22s ease, transform 0.2s ease;
+}
+
+.dispatch-phone-link:hover {
+  color: #FDBA74 !important;
+  border-bottom-color: #D95D24;
+  text-shadow: 0 0 18px rgba(217, 93, 36, 0.55);
+  transform: translateY(-1px);
+}
+
+.dispatch-phone-link--wa:hover {
+  color: #86EFAC !important;
+  border-bottom-color: #25D366;
+  text-shadow: 0 0 18px rgba(37, 211, 102, 0.48);
+}
+
+.dispatch-live-row {
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .dispatch-phone-link {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .floating-dual-dock {
+    display: none !important;
+  }
+  .site-footer {
+    padding-bottom: 42px !important;
+  }
+}
+
+/* 2. Upgrade 3D Truck & Angled Road Centerpiece Contrast + Ambient Drop Shadow */
+.hero-highway-stage {
+  height: 295px !important;
+  margin-top: 12px !important;
+}
+
+.hero-road-ambient-shadow {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 92px;
+  bottom: 12px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(20, 30, 48, 0.28) 0%, rgba(20, 30, 48, 0.12) 55%, transparent 80%);
+  transform: rotate(3.4deg);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-road-band {
+  left: -12% !important;
+  width: 124% !important;
+  height: 118px !important;
+  bottom: 38px !important;
+  background: linear-gradient(180deg, #24334C 0%, #141E30 52%, #0C1320 100%) !important;
+  border-top: 3px solid #FFFFFF !important;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 24px 48px rgba(20, 30, 48, 0.26), 0 8px 18px rgba(20, 30, 48, 0.16) !important;
+  z-index: 2;
+}
+
+.hero-truck-cruise {
+  filter: drop-shadow(0 22px 22px rgba(8, 12, 22, 0.48)) !important;
+}
+
+.hero-truck-svg {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+@media (max-width: 768px) {
+  .hero-highway-stage {
+    height: 190px !important;
+  }
+  .hero-road-ambient-shadow {
+    height: 60px;
+    bottom: 6px;
+    transform: rotate(-4.5deg);
+  }
+  .hero-road-band {
+    height: 78px !important;
+    bottom: 20px !important;
+  }
+}
+
+/* 3. Minimalist Monochrome Corporate Wordmark Cards */
+.client-wordmark-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 5px !important;
+  min-width: 196px !important;
+  min-height: 82px !important;
+  padding: 16px 24px !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(20, 30, 48, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(20, 30, 48, 0.04) !important;
+  filter: grayscale(100%);
+  opacity: 0.86;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease, opacity 0.25s ease !important;
+}
+
+.client-wordmark-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 26px rgba(20, 30, 48, 0.1) !important;
+  border-color: rgba(20, 30, 48, 0.26) !important;
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.client-wordmark-main {
+  display: block;
+  color: #1E293B;
+  line-height: 1.05;
+  transition: color 0.25s ease;
+}
+
+.client-wordmark-card:hover .client-wordmark-main {
+  color: #141E30;
+}
+
+.wordmark-bold {
+  font-family: var(--geo);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wordmark-clean {
+  font-family: var(--sans);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wordmark-geo {
+  font-family: var(--geo);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.wordmark-wide {
+  font-family: var(--sans);
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.wordmark-serif {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.client-wordmark-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+}
