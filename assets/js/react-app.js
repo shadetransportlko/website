@@ -171,7 +171,7 @@ function ShadeTransportApp() {
         <div className="hero-v2-container">
           {/* Left Column — Animated Text Reveal & Action Buttons */}
           <div className="hero-v2-left">
-            <h1 className="hero-v2-lucknow hero-anim-item hero-anim-delay-1">Lucknow.</h1>
+            <h1 className="hero-v2-lucknow hero-anim-item hero-anim-delay-1">Lucknow</h1>
             <h2 className="hero-v2-company hero-anim-item hero-anim-delay-2">
               Shade Transport<br />Private Limited
             </h2>
@@ -228,20 +228,35 @@ function ShadeTransportApp() {
             </div>
 
             <div className="dispatch-inner-panel">
-              <span className="dispatch-phone-display">+91 9956750380</span>
+              {callToggleMode === 'call' ? (
+                <a
+                  href="tel:+919956750380"
+                  className="dispatch-phone-display dispatch-phone-link"
+                  aria-label="Call 24/7 Dispatch Hotline +91 9956750380"
+                >
+                  <SvgIcon name="phone" size={19} color="#D95D24" />
+                  <span>+91 9956750380</span>
+                </a>
+              ) : (
+                <a
+                  href="https://wa.me/919956750380?text=Hi%20Shade%20Transport%2C%20I%20need%20immediate%20transport%20assistance%20or%20truck%20quote."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dispatch-phone-display dispatch-phone-link dispatch-phone-link--wa"
+                  aria-label="Message WhatsApp Dispatch +91 9956750380"
+                >
+                  <SvgIcon name="whatsapp" size={19} color="#25D366" />
+                  <span>+91 9956750380</span>
+                </a>
+              )}
               <span className="dispatch-live-row">
                 <span className="dispatch-live-dot"></span>
                 {callToggleMode === 'call'
-                  ? 'Live Dispatch Officer On Duty · Zero Wait Time'
+                  ? 'Live Dispatch Officer On Duty · Click number to call'
                   : 'WhatsApp Dispatch Desk Online Now · Instant Quote'}
               </span>
-              <div>
-                {callToggleMode === 'call' ? (
-                  <a href="tel:+919956750380" className="dispatch-action-btn dispatch-action-btn--call">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    Call 24/7 Hotline
-                  </a>
-                ) : (
+              {callToggleMode === 'whatsapp' && (
+                <div>
                   <a
                     href="https://wa.me/919956750380?text=Hi%20Shade%20Transport%2C%20I%20need%20immediate%20transport%20assistance%20or%20truck%20quote."
                     target="_blank"
@@ -251,14 +266,15 @@ function ShadeTransportApp() {
                     <SvgIcon name="whatsapp" size={16} color="#FFFFFF" />
                     Chat on WhatsApp
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Angled Asphalt Highway Road + Animated "SHADE TRANSPORT" Container Truck */}
         <div className="hero-highway-stage" aria-hidden="true">
+          <div className="hero-road-ambient-shadow"></div>
           <div className="hero-road-band">
             <div className="hero-road-dashes"></div>
 
@@ -269,12 +285,25 @@ function ShadeTransportApp() {
                   className="hero-truck-svg"
                   viewBox="0 0 540 230"
                   fill="none"
+                  shapeRendering="geometricPrecision"
                   xmlns="http://www.w3.org/2000/svg"
                   role="img"
                   aria-label="Shade Transport Container Truck"
                 >
-                  {/* Asphalt contact shadow */}
-                  <ellipse cx="272" cy="196" rx="228" ry="18" fill="rgba(10, 14, 15, 0.55)" />
+                  <defs>
+                    <radialGradient id="truckGroundShadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="rgba(6, 10, 18, 0.78)" />
+                      <stop offset="65%" stopColor="rgba(6, 10, 18, 0.36)" />
+                      <stop offset="100%" stopColor="rgba(6, 10, 18, 0)" />
+                    </radialGradient>
+                    <linearGradient id="headlightWash" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="rgba(253, 230, 138, 0.34)" />
+                      <stop offset="100%" stopColor="rgba(253, 230, 138, 0)" />
+                    </linearGradient>
+                  </defs>
+                  {/* Soft ambient ground contact shadow + subtle headlight beam */}
+                  <ellipse cx="268" cy="197" rx="236" ry="20" fill="url(#truckGroundShadow)" />
+                  <polygon points="464,154 536,166 532,190 460,168" fill="url(#headlightWash)" />
 
                   {/* === CONTAINER TRAILER (Back-Left to Center) === */}
                   {/* Top roof plane */}
@@ -436,44 +465,39 @@ function ShadeTransportApp() {
         <div className="container-boxed">
           <div className="section-heading" style={{ justifyContent: 'center', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
             <div className="eyebrow"><span className="eyebrow-line"></span> OUR TRUSTED CLIENTS &amp; PARTNERS</div>
-            <h2>Trusted by India&apos;s<br /><em>Leading Businesses.</em></h2>
+            <h2>Trusted by India&apos;s<br /><em>Leading Businesses</em></h2>
             <p className="heading-aside" style={{ textAlign: 'center', marginTop: '8px' }}>
               From government corporations to global e-commerce giants — Shade Transport is the preferred logistics partner for businesses across India.
             </p>
           </div>
 
-          {/* Infinite auto-scroll marquee */}
+          {/* Infinite auto-scroll marquee — clean monochrome corporate wordmarks */}
           <div className="clients-marquee-wrap">
             <div className="clients-marquee">
               {[
-                { name: 'Central Warehousing Corporation', short: 'CWC', icon: 'building', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Duroply Industries',              short: 'DUROPLY', icon: 'layers', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Fairmate Chemicals',              short: 'FAIRMATE', icon: 'flask', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Saldar',                          short: 'SALDAR', icon: 'settings', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Hemko',                           short: 'HEMKO', icon: 'wrench', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Ticom Heels',                     short: 'TICOM', icon: 'shield', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'D.R Auto',                        short: 'D.R AUTO', icon: 'car', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Amazon India',                    short: 'AMAZON', icon: 'package', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Indian Railways',                 short: 'RAILWAYS', icon: 'train', color: '#1E293B', bg: '#FFFFFF' },
+                { name: 'Central Warehousing Corp.', short: 'CWC',      styleClass: 'wordmark-serif' },
+                { name: 'Duroply Industries',        short: 'DUROPLY',  styleClass: 'wordmark-bold' },
+                { name: 'Fairmate Chemicals',        short: 'FAIRMATE', styleClass: 'wordmark-clean' },
+                { name: 'Saldar Logistics',          short: 'SALDAR',   styleClass: 'wordmark-geo' },
+                { name: 'Hemko India',               short: 'HEMKO',    styleClass: 'wordmark-wide' },
+                { name: 'Ticom Heels',               short: 'TICOM',    styleClass: 'wordmark-clean' },
+                { name: 'D.R Auto',                  short: 'D.R AUTO', styleClass: 'wordmark-geo' },
+                { name: 'Amazon India',              short: 'AMAZON',   styleClass: 'wordmark-bold' },
+                { name: 'Indian Railways',           short: 'RAILWAYS', styleClass: 'wordmark-serif' },
                 // Duplicate for seamless loop
-                { name: 'Central Warehousing Corporation', short: 'CWC', icon: 'building', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Duroply Industries',              short: 'DUROPLY', icon: 'layers', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Fairmate Chemicals',              short: 'FAIRMATE', icon: 'flask', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Saldar',                          short: 'SALDAR', icon: 'settings', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Hemko',                           short: 'HEMKO', icon: 'wrench', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Ticom Heels',                     short: 'TICOM', icon: 'shield', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'D.R Auto',                        short: 'D.R AUTO', icon: 'car', color: '#1E293B', bg: '#FFFFFF' },
-                { name: 'Amazon India',                    short: 'AMAZON', icon: 'package', color: '#C2410C', bg: '#FFFFFF' },
-                { name: 'Indian Railways',                 short: 'RAILWAYS', icon: 'train', color: '#1E293B', bg: '#FFFFFF' },
+                { name: 'Central Warehousing Corp.', short: 'CWC',      styleClass: 'wordmark-serif' },
+                { name: 'Duroply Industries',        short: 'DUROPLY',  styleClass: 'wordmark-bold' },
+                { name: 'Fairmate Chemicals',        short: 'FAIRMATE', styleClass: 'wordmark-clean' },
+                { name: 'Saldar Logistics',          short: 'SALDAR',   styleClass: 'wordmark-geo' },
+                { name: 'Hemko India',               short: 'HEMKO',    styleClass: 'wordmark-wide' },
+                { name: 'Ticom Heels',               short: 'TICOM',    styleClass: 'wordmark-clean' },
+                { name: 'D.R Auto',                  short: 'D.R AUTO', styleClass: 'wordmark-geo' },
+                { name: 'Amazon India',              short: 'AMAZON',   styleClass: 'wordmark-bold' },
+                { name: 'Indian Railways',           short: 'RAILWAYS', styleClass: 'wordmark-serif' },
               ].map((c, i) => (
-                <div key={i} className="client-logo-card" style={{ background: c.bg, borderColor: '#D6D1C4' }}>
-                  <div className="client-logo-icon" style={{ background: '#EAE5D9', color: c.color }}>
-                    <SvgIcon name={c.icon} size={22} color={c.color} />
-                  </div>
-                  <div className="client-logo-info">
-                    <span className="client-logo-short" style={{ color: c.color }}>{c.short}</span>
-                    <span className="client-logo-full">{c.name}</span>
-                  </div>
+                <div key={i} className="client-logo-card client-wordmark-card">
+                  <span className={`client-wordmark-main ${c.styleClass}`}>{c.short}</span>
+                  <span className="client-wordmark-sub">{c.name}</span>
                 </div>
               ))}
             </div>
@@ -483,7 +507,7 @@ function ShadeTransportApp() {
           <div className="clients-stats-row">
             <div className="clients-stat"><strong>52+</strong><span>Trusted Partners</span></div>
             <div className="clients-stat"><strong>4788+</strong><span>Shipments Delivered</span></div>
-            <div className="clients-stat"><strong>100%</strong><span>On-Time Delivery Rate</span></div>
+            <div className="clients-stat"><strong>99.2%</strong><span>On-Time Delivery Rate</span></div>
           </div>
         </div>
       </section>
@@ -494,7 +518,7 @@ function ShadeTransportApp() {
           <div className="section-heading">
             <div>
               <div className="eyebrow"><span className="eyebrow-line"></span> SERVICES WE OFFER · 6 CORE OFFERS</div>
-              <h2>All Types of Transport.<br /><em>Pan-India Network.</em></h2>
+              <h2>All Types of Transport<br /><em>Pan-India Network</em></h2>
             </div>
             <p className="heading-aside">
               From full truckloads to certified packers and movers, Shade Transport Private Limited provides round-the-clock end-to-end transportation services across India.
@@ -666,7 +690,7 @@ function ShadeTransportApp() {
           <div className="fleet-heading-wrapper">
             <div>
               <div className="eyebrow"><span className="eyebrow-line"></span> OUR FLEET · 12 COMMERCIAL VEHICLE CLASSES</div>
-              <h2>Engineered for every load.<br /><em>Explore Our Fleet.</em></h2>
+              <h2>Engineered for every load<br /><em>Explore Our Fleet</em></h2>
             </div>
             <p style={{ maxWidth: '420px', color: 'var(--ink-light)', fontSize: '0.95rem' }}>
               From compact pickups for inner-city distribution to heavy 40ft trailers, 32ft containers, and temperature-controlled reefers — BS-VI certified, AIS-140 GPS tracked.
@@ -881,8 +905,8 @@ function ShadeTransportApp() {
             <div>
               <div className="eyebrow eyebrow-light"><span className="eyebrow-line"></span> OUR JOURNEY &amp; PAN-INDIA NETWORK</div>
               <h2 style={{ color: '#fff' }}>
-                From Lucknow Central Hub.<br />
-                <em style={{ color: 'var(--ochre)' }}>Connecting Cities &amp; Major Seaports.</em>
+                From Lucknow Central Hub<br />
+                <em style={{ color: 'var(--ochre)' }}>Connecting Cities &amp; Major Seaports</em>
               </h2>
             </div>
             <p style={{ maxWidth: '440px', color: '#c9d2d0', fontSize: '0.95rem' }}>
@@ -932,7 +956,7 @@ function ShadeTransportApp() {
           <div className="section-heading">
             <div>
               <div className="eyebrow"><span className="eyebrow-line"></span> BOARD OF DIRECTORS &amp; LEADERSHIP</div>
-              <h2>Directorial Leadership.<br /><em>Ground-Level Logistics Mastery.</em></h2>
+              <h2>Directorial Leadership<br /><em>Ground-Level Logistics Mastery</em></h2>
             </div>
             <p className="heading-aside">
               Incorporated in Lucknow under MCA Registrar of Companies (Kanpur), Shade Transport Private Limited is steered by active directors with comprehensive ground experience across India’s national highways, freight corridors, and statutory GST compliance.
@@ -1002,7 +1026,7 @@ function ShadeTransportApp() {
           <div className="section-heading">
             <div>
               <div className="eyebrow"><span className="eyebrow-line"></span> 24/7 SERVICE &amp; ASSISTANCE</div>
-              <h2>Always on the road.<br /><em>Never stranded.</em></h2>
+              <h2>Always on the road<br /><em>Never stranded</em></h2>
             </div>
             <p className="heading-aside">
               Logistics does not stop when the sun sets. Our round-the-clock dispatch room, certified recovery mechanics, and dedicated driver networks ensure non-stop operations day and night.
@@ -1076,7 +1100,7 @@ function ShadeTransportApp() {
             <div>
               <div className="eyebrow"><span className="eyebrow-line"></span> VERIFIED CUSTOMER SATISFACTION</div>
               <h2 style={{ fontFamily: 'var(--serif)', fontSize: '2.5rem', color: 'var(--ink)' }}>
-                Trusted by Businesses &amp; Families.
+                Trusted by Businesses &amp; Families
               </h2>
             </div>
             <div className="rating-badge">
@@ -1138,7 +1162,7 @@ function ShadeTransportApp() {
         <div className="container-boxed">
           <div className="section-heading" style={{ justifyContent: 'center', textAlign: 'center', flexDirection: 'column', alignItems: 'center' }}>
             <div className="eyebrow"><span className="eyebrow-line"></span> FREQUENTLY ASKED QUESTIONS</div>
-            <h2>Clear Answers. Transparent Terms.</h2>
+            <h2>Clear Answers · Transparent Terms</h2>
             <p className="heading-aside" style={{ textAlign: 'center', marginTop: '10px' }}>
               Everything you need to know about our 24/7 service, port connectivity, vehicle options, and billing.
             </p>
@@ -1195,7 +1219,7 @@ function ShadeTransportApp() {
         <div className="container-boxed contact-grid">
           <div className="contact-info-panel">
             <div className="eyebrow"><span className="eyebrow-line"></span> 24/7 CONTACT &amp; DISPATCH HEADQUARTERS</div>
-            <h2>Get in touch.<br /><em>We are ready 24/7.</em></h2>
+            <h2>Get in touch<br /><em>We are ready 24/7</em></h2>
             <p style={{ color: 'var(--ink-light)', fontSize: '1.02rem', lineHeight: 1.6 }}>
               Connect directly with our Lucknow dispatch controllers for immediate truck assignments, packing crews, or port transport coordination.
             </p>
