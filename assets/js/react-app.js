@@ -272,8 +272,71 @@ function ShadeTransportApp() {
           </div>
         </div>
 
-        {/* Angled Asphalt Highway Road + Animated "SHADE TRANSPORT" Container Truck */}
+        {/* Angled Slate Highway Road + Subtle Cream Scenery + Larger Animated "SHADE TRANSPORT" Truck */}
         <div className="hero-highway-stage" aria-hidden="true">
+          {/* Minimal Low-Opacity Vector Scenery (Clouds, Logistics Skyline, Distant Highway Milestones) */}
+          <svg
+            className="hero-scenery-svg"
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="xMidYMax slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Soft Warm Clouds */}
+            <g fill="#E5DEC9" opacity="0.65">
+              <path d="M110 88c0-13 11-24 24-24 4-15 18-26 35-26 19 0 35 14 37 32 11 2 19 11 19 22 0 12-10 22-22 22H132c-12 0-22-10-22-22z" />
+              <path d="M560 56c0-10 9-19 20-19 4-12 15-20 29-20 16 0 29 11 31 26 9 1 16 9 16 18 0 10-8 18-18 18H578c-10 0-18-8-18-18z" opacity="0.7" />
+              <path d="M1080 78c0-12 10-22 22-22 4-14 17-24 33-24 18 0 33 13 35 30 10 2 18 10 18 20 0 11-9 20-20 20h-68c-11 0-20-9-20-20z" />
+              <path d="M1285 112c0-9 8-16 17-16 3-10 12-17 23-17 13 0 24 9 25 21 8 1 14 7 14 15 0 8-7 15-15 15h-49c-8 0-15-7-15-15z" opacity="0.6" />
+            </g>
+
+            {/* Distant Horizon Hill & Minimal City / Logistics Warehouse Skyline */}
+            <path d="M0 246 Q340 218 720 236 T1440 228 L1440 320 L0 320 Z" fill="#E5DEC9" opacity="0.55" />
+
+            {/* Left Warehouses & City Silhouette */}
+            <g fill="#D6CEB8" opacity="0.62">
+              <rect x="42" y="196" width="68" height="48" rx="2" />
+              <polygon points="38,198 76,178 114,198" />
+              <rect x="118" y="182" width="44" height="62" rx="2" />
+              <rect x="170" y="160" width="38" height="84" rx="2" />
+              <rect x="180" y="148" width="18" height="14" rx="1" />
+              <rect x="218" y="192" width="58" height="52" rx="2" />
+              <polygon points="214,194 247,178 280,194" />
+              <rect x="286" y="204" width="36" height="40" rx="2" />
+            </g>
+
+            {/* Right City Skyline, Lucknow Dome Accent & Port Logistics Silhouette */}
+            <g fill="#D6CEB8" opacity="0.58">
+              <rect x="975" y="194" width="56" height="50" rx="2" />
+              <polygon points="971,196 1003,180 1035,196" />
+              <rect x="1042" y="170" width="34" height="74" rx="2" />
+              <path d="M1086 244 V192 h46 v52 z" />
+              <path d="M1093 192 c0-15 32-15 32 0 z" />
+              <rect x="1142" y="154" width="42" height="90" rx="2" />
+              <rect x="1194" y="182" width="50" height="62" rx="2" />
+              <rect x="1254" y="198" width="76" height="46" rx="2" />
+              <polygon points="1250,200 1292,181 1334,200" />
+              <rect x="1340" y="176" width="38" height="68" rx="2" />
+            </g>
+
+            {/* Minimal Highway Lamp Posts & Distant Milestone Marker */}
+            <g stroke="#D6CEB8" strokeWidth="2.5" strokeLinecap="round" opacity="0.72">
+              <line x1="368" y1="168" x2="368" y2="238" />
+              <line x1="368" y1="168" x2="386" y2="168" />
+              <line x1="875" y1="162" x2="875" y2="236" />
+              <line x1="875" y1="162" x2="893" y2="162" />
+            </g>
+
+            {/* Distant Highway Milestone Sign */}
+            <g opacity="0.7">
+              <rect x="1220" y="206" width="3" height="28" fill="#D6CEB8" />
+              <rect x="1244" y="206" width="3" height="28" fill="#D6CEB8" />
+              <rect x="1206" y="184" width="54" height="24" rx="4" fill="#E5DEC9" stroke="#D6CEB8" strokeWidth="1.5" />
+              <line x1="1215" y1="194" x2="1251" y2="194" stroke="#D6CEB8" strokeWidth="2" strokeLinecap="round" />
+              <line x1="1220" y1="200" x2="1246" y2="200" stroke="#D6CEB8" strokeWidth="2" strokeLinecap="round" />
+            </g>
+          </svg>
+
           <div className="hero-road-ambient-shadow"></div>
           <div className="hero-road-band">
             <div className="hero-road-dashes"></div>
@@ -292,24 +355,26 @@ function ShadeTransportApp() {
                 >
                   <defs>
                     <radialGradient id="truckGroundShadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="rgba(6, 10, 18, 0.78)" />
-                      <stop offset="65%" stopColor="rgba(6, 10, 18, 0.36)" />
-                      <stop offset="100%" stopColor="rgba(6, 10, 18, 0)" />
+                      <stop offset="0%" stopColor="rgba(7, 11, 20, 0.78)" />
+                      <stop offset="68%" stopColor="rgba(7, 11, 20, 0.36)" />
+                      <stop offset="100%" stopColor="rgba(7, 11, 20, 0)" />
                     </radialGradient>
                     <linearGradient id="headlightWash" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="rgba(253, 230, 138, 0.34)" />
+                      <stop offset="0%" stopColor="rgba(253, 230, 138, 0.42)" />
                       <stop offset="100%" stopColor="rgba(253, 230, 138, 0)" />
                     </linearGradient>
                   </defs>
-                  {/* Soft ambient ground contact shadow + subtle headlight beam */}
-                  <ellipse cx="268" cy="197" rx="236" ry="20" fill="url(#truckGroundShadow)" />
+                  {/* Soft ambient ground contact shadow + tire contact highlights for road separation */}
+                  <ellipse cx="264" cy="197" rx="236" ry="20" fill="url(#truckGroundShadow)" />
+                  <ellipse cx="108" cy="161" rx="68" ry="8" fill="rgba(15, 23, 42, 0.65)" />
+                  <ellipse cx="322" cy="189" rx="88" ry="10" fill="rgba(15, 23, 42, 0.68)" />
                   <polygon points="464,154 536,166 532,190 460,168" fill="url(#headlightWash)" />
 
                   {/* === CONTAINER TRAILER (Back-Left to Center) === */}
                   {/* Top roof plane */}
-                  <polygon points="36,52 96,24 342,58 290,90" fill="#323D3F" stroke="#B85231" strokeWidth="2.5" strokeLinejoin="round" />
+                  <polygon points="36,52 96,24 342,58 290,90" fill="#1E293B" stroke="#F97316" strokeWidth="2.8" strokeLinejoin="round" />
                   {/* Roof corrugation ribs */}
-                  <g stroke="#222A2B" strokeWidth="1.5" opacity="0.75">
+                  <g stroke="#0F172A" strokeWidth="1.6" opacity="0.78">
                     <line x1="60" y1="41" x2="115" y2="66" />
                     <line x1="88" y1="36" x2="143" y2="62" />
                     <line x1="118" y1="32" x2="173" y2="59" />
@@ -321,9 +386,9 @@ function ShadeTransportApp() {
                   </g>
 
                   {/* Left-facing main side panel of container */}
-                  <polygon points="36,52 290,90 290,164 36,124" fill="#1E282A" stroke="#B85231" strokeWidth="3" strokeLinejoin="round" />
+                  <polygon points="36,52 290,90 290,164 36,124" fill="#0F172A" stroke="#F97316" strokeWidth="3.2" strokeLinejoin="round" />
                   {/* Container vertical ribbing */}
-                  <g stroke="#141B1C" strokeWidth="2" opacity="0.7">
+                  <g stroke="#1E293B" strokeWidth="2.2" opacity="0.85">
                     <line x1="58" y1="56" x2="58" y2="127" />
                     <line x1="78" y1="59" x2="78" y2="130" />
                     <line x1="98" y1="62" x2="98" y2="133" />
@@ -339,7 +404,7 @@ function ShadeTransportApp() {
                   </g>
 
                   {/* Front container bulkhead */}
-                  <polygon points="290,90 342,58 342,134 290,164" fill="#182022" stroke="#B85231" strokeWidth="2.5" strokeLinejoin="round" />
+                  <polygon points="290,90 342,58 342,134 290,164" fill="#0B1220" stroke="#F97316" strokeWidth="2.8" strokeLinejoin="round" />
 
                   {/* SHADE TRANSPORT Brand Lettering aligned to container perspective */}
                   <g transform="matrix(0.985, 0.148, 0, 1, 0, 0)">
@@ -347,85 +412,90 @@ function ShadeTransportApp() {
                       x="164"
                       y="76"
                       textAnchor="middle"
-                      fill="#D2A45E"
+                      fill="#FDBA74"
                       fontFamily="Newsreader, Georgia, serif"
                       fontWeight="700"
-                      fontSize="30"
+                      fontSize="32"
                       letterSpacing="5"
                     >
                       SHADE
                     </text>
                     <text
                       x="164"
-                      y="98"
+                      y="99"
                       textAnchor="middle"
-                      fill="#DF8556"
+                      fill="#F97316"
                       fontFamily="Manrope, sans-serif"
-                      fontWeight="700"
-                      fontSize="13.5"
-                      letterSpacing="4.5"
+                      fontWeight="800"
+                      fontSize="14.5"
+                      letterSpacing="4.2"
                     >
                       TRANSPORT
                     </text>
                   </g>
 
-                  {/* Trailer Chassis Underframe */}
-                  <polygon points="44,125 292,164 292,175 44,135" fill="#141A1B" />
-                  <rect x="130" y="138" width="48" height="9" transform="rotate(8.8 130 138)" fill="#2F3A3C" />
+                  {/* Trailer Chassis Underframe with Crisp Light Separation Trim */}
+                  <polygon points="44,125 292,164 292,175 44,135" fill="#0F172A" stroke="rgba(226,232,240,0.22)" strokeWidth="1" />
+                  <rect x="130" y="138" width="48" height="9" transform="rotate(8.8 130 138)" fill="#CBD5E1" />
 
                   {/* === HEAVY COMMERCIAL CAB (Front-Right) === */}
                   {/* Tractor chassis & fifth-wheel frame */}
-                  <polygon points="292,148 416,120 456,158 336,184" fill="#182022" />
+                  <polygon points="292,148 416,120 456,158 336,184" fill="#0F172A" />
                   {/* Fuel tank */}
-                  <rect x="292" y="148" width="42" height="20" rx="6" transform="rotate(8.5 292 148)" fill="#9AA3A5" stroke="#4D5759" strokeWidth="1.5" />
-                  <line x1="305" y1="150" x2="302" y2="170" stroke="#2D3638" strokeWidth="2" />
-                  <line x1="322" y1="152" x2="319" y2="173" stroke="#2D3638" strokeWidth="2" />
+                  <rect x="292" y="148" width="42" height="20" rx="6" transform="rotate(8.5 292 148)" fill="#CBD5E1" stroke="#475569" strokeWidth="1.5" />
+                  <line x1="305" y1="150" x2="302" y2="170" stroke="#1E293B" strokeWidth="2" />
+                  <line x1="322" y1="152" x2="319" y2="173" stroke="#1E293B" strokeWidth="2" />
 
                   {/* Cab upper sleeper & roof fairing */}
-                  <path d="M332 62 L390 48 L434 62 L448 92 L378 106 L332 88 Z" fill="#495456" stroke="#252E30" strokeWidth="1.5" />
+                  <path d="M332 62 L390 48 L434 62 L448 92 L378 106 L332 88 Z" fill="#273549" stroke="#0F172A" strokeWidth="1.5" />
                   {/* Cab left side panel */}
-                  <polygon points="332,68 386,78 386,162 332,148" fill="#3C4648" stroke="#20282A" strokeWidth="1.5" />
-                  {/* Rust orange cab lower accent stripe */}
-                  <polygon points="332,126 386,138 386,162 332,148" fill="#B85231" />
+                  <polygon points="332,68 386,78 386,162 332,148" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+                  {/* Vibrant orange cab lower accent stripe */}
+                  <polygon points="332,126 386,138 386,162 332,148" fill="#F97316" />
                   {/* Cab side window */}
-                  <polygon points="342,78 378,86 378,112 342,102" fill="#121819" stroke="#242E30" strokeWidth="1.5" />
+                  <polygon points="342,78 378,86 378,112 342,102" fill="#0B1120" stroke="#475569" strokeWidth="1.5" />
 
                   {/* Cab front face */}
-                  <polygon points="386,78 448,66 466,108 466,158 386,168" fill="#414B4D" stroke="#222B2D" strokeWidth="1.5" />
+                  <polygon points="386,78 448,66 466,108 466,158 386,168" fill="#243147" stroke="#0F172A" strokeWidth="1.5" />
                   {/* Panoramic Front Windshield */}
-                  <polygon points="392,82 446,71 458,104 396,115" fill="#151D1F" stroke="#273133" strokeWidth="1.5" />
-                  <polygon points="402,85 418,81 408,108 398,110" fill="rgba(255,255,255,0.12)" />
+                  <polygon points="392,82 446,71 458,104 396,115" fill="#0B1120" stroke="#475569" strokeWidth="1.5" />
+                  <polygon points="402,85 418,81 408,108 398,110" fill="rgba(255,255,255,0.16)" />
 
                   {/* Front Grille */}
-                  <polygon points="398,122 456,112 458,140 398,148" fill="#1D2527" stroke="#2E383A" strokeWidth="1.2" />
-                  <line x1="402" y1="128" x2="454" y2="120" stroke="#647072" strokeWidth="1.8" />
-                  <line x1="402" y1="135" x2="455" y2="127" stroke="#647072" strokeWidth="1.8" />
-                  <line x1="402" y1="142" x2="456" y2="134" stroke="#647072" strokeWidth="1.8" />
+                  <polygon points="398,122 456,112 458,140 398,148" fill="#0F172A" stroke="#475569" strokeWidth="1.2" />
+                  <line x1="402" y1="128" x2="454" y2="120" stroke="#94A3B8" strokeWidth="1.8" />
+                  <line x1="402" y1="135" x2="455" y2="127" stroke="#94A3B8" strokeWidth="1.8" />
+                  <line x1="402" y1="142" x2="456" y2="134" stroke="#94A3B8" strokeWidth="1.8" />
 
-                  {/* Rust-Orange Front Bumper + Glowing Headlights */}
-                  <polygon points="386,149 468,137 468,158 386,170" fill="#B85231" stroke="#8C391F" strokeWidth="1.5" />
-                  <polygon points="394,151 412,148 412,158 394,161" fill="#FDE68A" />
-                  <polygon points="444,143 462,140 462,150 444,153" fill="#FDE68A" />
+                  {/* Vibrant Orange Front Bumper + Glowing Headlights */}
+                  <polygon points="386,149 468,137 468,158 386,170" fill="#F97316" stroke="#C2410C" strokeWidth="1.5" />
+                  <polygon points="394,151 412,148 412,158 394,161" fill="#FEF08A" />
+                  <polygon points="444,143 462,140 462,150 444,153" fill="#FEF08A" />
 
                   {/* Side mirror */}
-                  <rect x="378" y="84" width="6" height="22" rx="2" fill="#1C2526" />
+                  <rect x="378" y="84" width="6" height="22" rx="2" fill="#0F172A" />
 
-                  {/* === 5 ANIMATED WHEELS (3 Trailer + 2 Cab) === */}
+                  {/* === 5 ANIMATED WHEELS WITH BRIGHT RIMS & GROUND SEPARATION === */}
                   {[
-                    { cx: 74, cy: 138, r: 15 },
-                    { cx: 108, cy: 144, r: 15 },
-                    { cx: 142, cy: 150, r: 15 },
-                    { cx: 280, cy: 168, r: 16 },
-                    { cx: 368, cy: 176, r: 17 },
+                    { cx: 74, cy: 138, r: 15.5 },
+                    { cx: 108, cy: 144, r: 15.5 },
+                    { cx: 142, cy: 150, r: 15.5 },
+                    { cx: 280, cy: 168, r: 16.5 },
+                    { cx: 368, cy: 176, r: 17.5 },
                   ].map((w, idx) => (
                     <g key={idx}>
-                      <circle cx={w.cx} cy={w.cy} r={w.r} fill="#141A1B" stroke="#0B0F10" strokeWidth="2" />
-                      <circle cx={w.cx} cy={w.cy} r={w.r * 0.56} fill="#9CA5A7" />
+                      {/* Subtle soft highlight rim under tire so black tire separates cleanly from slate road */}
+                      <ellipse cx={w.cx} cy={w.cy + w.r + 1.5} rx={w.r * 0.95} ry="3.2" fill="rgba(226, 232, 240, 0.24)" />
+                      <ellipse cx={w.cx} cy={w.cy + w.r + 0.5} rx={w.r * 0.72} ry="2.2" fill="rgba(15, 23, 42, 0.85)" />
+                      {/* Tire */}
+                      <circle cx={w.cx} cy={w.cy} r={w.r} fill="#0F172A" stroke="#64748B" strokeWidth="1.5" />
+                      {/* Bright Metallic Wheel Rim */}
+                      <circle cx={w.cx} cy={w.cy} r={w.r * 0.59} fill="#E2E8F0" stroke="#F8FAFC" strokeWidth="1.2" />
                       <g className="truck-wheel-spokes">
-                        <line x1={w.cx - w.r * 0.45} y1={w.cy} x2={w.cx + w.r * 0.45} y2={w.cy} stroke="#2B3537" strokeWidth="2" />
-                        <line x1={w.cx} y1={w.cy - w.r * 0.45} x2={w.cx} y2={w.cy + w.r * 0.45} stroke="#2B3537" strokeWidth="2" />
+                        <line x1={w.cx - w.r * 0.46} y1={w.cy} x2={w.cx + w.r * 0.46} y2={w.cy} stroke="#334155" strokeWidth="2.1" />
+                        <line x1={w.cx} y1={w.cy - w.r * 0.46} x2={w.cx} y2={w.cy + w.r * 0.46} stroke="#334155" strokeWidth="2.1" />
                       </g>
-                      <circle cx={w.cx} cy={w.cy} r={w.r * 0.22} fill="#2B3537" />
+                      <circle cx={w.cx} cy={w.cy} r={w.r * 0.22} fill="#F97316" />
                     </g>
                   ))}
                 </svg>
