@@ -1142,44 +1142,44 @@ h1 em, h2 em, h3 em {
 
 
 /* ==========================================================================
-   10. DESKTOP REFINEMENT PASS (Cream #F7F3EC · Navy #141E30 · Orange #D95D24)
+   10. DESKTOP & HERO VISUAL UPGRADE (Cream #F5F0E6 · Navy #0F172A · Orange #F97316)
    ========================================================================== */
 
 :root {
-  --paper: #F7F3EC;
-  --paper-light: #F7F3EC;
-  --night: #141E30;
-  --night-deep: #0F1726;
-  --clay: #D95D24;
-  --clay-light: #E8743B;
-  --ochre: #D95D24;
-  --ink: #141E30;
+  --paper: #F5F0E6;
+  --paper-light: #F5F0E6;
+  --night: #0F172A;
+  --night-deep: #0B1120;
+  --clay: #F97316;
+  --clay-light: #FB923C;
+  --ochre: #F97316;
+  --ink: #0F172A;
 }
 
 body,
 .hero-v2,
 .fleet-section {
-  background-color: #F7F3EC !important;
+  background-color: #F5F0E6 !important;
 }
 
 .hero-top-header {
-  background: rgba(247, 243, 236, 0.96) !important;
+  background: rgba(245, 240, 230, 0.96) !important;
 }
 
 .hero-v2-lucknow,
 .header-brand-title span,
 .clients-stat strong,
 .rating-score {
-  color: #D95D24 !important;
+  color: #F97316 !important;
 }
 
 .header-hotline-btn,
 .dispatch-toggle-pill.is-active-call {
-  background: #D95D24 !important;
+  background: #F97316 !important;
 }
 
 .header-hotline-btn:hover {
-  background: #C24C16 !important;
+  background: #EA580C !important;
 }
 
 .hero-v2-company,
@@ -1189,16 +1189,16 @@ body,
 .journey-section,
 .site-footer,
 .india-map-wrapper {
-  background-color: #141E30 !important;
+  background-color: #0F172A !important;
 }
 
 .hero-v2-company {
   background-color: transparent !important;
-  color: #141E30 !important;
+  color: #0F172A !important;
 }
 
 .hero-v2-btn--dark:hover {
-  background-color: #1E2C45 !important;
+  background-color: #1E293B !important;
 }
 
 /* 1. Declutter Desktop CTAs — Clickable Phone Link + Hide Floating Pill >= 1024px */
@@ -1216,8 +1216,8 @@ body,
 
 .dispatch-phone-link:hover {
   color: #FDBA74 !important;
-  border-bottom-color: #D95D24;
-  text-shadow: 0 0 18px rgba(217, 93, 36, 0.55);
+  border-bottom-color: #F97316;
+  text-shadow: 0 0 18px rgba(249, 115, 22, 0.55);
   transform: translateY(-1px);
 }
 
@@ -1246,19 +1246,31 @@ body,
   }
 }
 
-/* 2. Upgrade 3D Truck & Angled Road Centerpiece Contrast + Ambient Drop Shadow */
+/* 2. Upgrade 3D Truck (+38% Scale), Medium Slate Road (#334155 / #475569) & Subtle Cream Scenery */
 .hero-highway-stage {
-  height: 295px !important;
-  margin-top: 12px !important;
+  position: relative;
+  height: 365px !important;
+  margin-top: 4px !important;
+  overflow: hidden;
+}
+
+.hero-scenery-svg {
+  position: absolute;
+  inset: auto 0 64px 0;
+  width: 100%;
+  height: 270px;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
 .hero-road-ambient-shadow {
   position: absolute;
   left: -10%;
   width: 120%;
-  height: 92px;
+  height: 96px;
   bottom: 12px;
-  background: radial-gradient(ellipse at 50% 35%, rgba(20, 30, 48, 0.28) 0%, rgba(20, 30, 48, 0.12) 55%, transparent 80%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.12) 55%, transparent 80%);
   transform: rotate(3.4deg);
   filter: blur(12px);
   pointer-events: none;
@@ -1268,17 +1280,25 @@ body,
 .hero-road-band {
   left: -12% !important;
   width: 124% !important;
-  height: 118px !important;
+  height: 132px !important;
   bottom: 38px !important;
-  background: linear-gradient(180deg, #24334C 0%, #141E30 52%, #0C1320 100%) !important;
+  background: linear-gradient(180deg, #475569 0%, #334155 56%, #283548 100%) !important;
   border-top: 3px solid #FFFFFF !important;
-  border-bottom: 3px solid rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 24px 48px rgba(20, 30, 48, 0.26), 0 8px 18px rgba(20, 30, 48, 0.16) !important;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.22), 0 8px 18px rgba(15, 23, 42, 0.14) !important;
   z-index: 2;
 }
 
+/* Scale up desktop truck ~38% (from 440px to 608px) */
+.hero-truck-wrap {
+  width: 608px !important;
+  max-width: 90vw !important;
+  bottom: 24px !important;
+  z-index: 8;
+}
+
 .hero-truck-cruise {
-  filter: drop-shadow(0 22px 22px rgba(8, 12, 22, 0.48)) !important;
+  filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.45)) drop-shadow(0 4px 10px rgba(248, 250, 252, 0.12)) !important;
 }
 
 .hero-truck-svg {
@@ -1287,16 +1307,46 @@ body,
 
 @media (max-width: 768px) {
   .hero-highway-stage {
-    height: 190px !important;
+    height: 248px !important;
+    margin-top: 6px !important;
+  }
+  .hero-scenery-svg {
+    bottom: 42px;
+    height: 190px;
   }
   .hero-road-ambient-shadow {
-    height: 60px;
-    bottom: 6px;
+    height: 66px;
+    bottom: 8px;
     transform: rotate(-4.5deg);
   }
   .hero-road-band {
-    height: 78px !important;
-    bottom: 20px !important;
+    height: 92px !important;
+    bottom: 22px !important;
+    transform: rotate(-4.5deg) !important;
+  }
+  /* Scale up mobile truck ~40% (from 240px to 338px / 88vw) centered cleanly on road */
+  .hero-truck-wrap {
+    width: 338px !important;
+    max-width: 88vw !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 16px !important;
+    transform: translateX(-50%) rotate(4.5deg) !important;
+    animation: heroTruckEnterMobileLarge 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  }
+}
+
+@keyframes heroTruckEnterMobileLarge {
+  0% {
+    opacity: 0;
+    transform: translateX(-135%) translateY(14px) rotate(4.5deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) rotate(4.5deg);
   }
 }
 
